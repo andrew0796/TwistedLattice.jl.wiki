@@ -55,3 +55,6 @@ For more fine grained control, you can initialize a `Lattice` from either an `HD
 Lattice(f::Union{HDF5.File, HDF5.Group})
 ```
 Only use this constructor if you're comfortable working with `HDF5` files.
+
+## Utilities
+Document moving, etc
