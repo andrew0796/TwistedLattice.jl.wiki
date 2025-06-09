@@ -22,4 +22,4 @@ For more specifics on the implementation (as well as an interesting use of this 
 ## Actions
 Wilson action, improved action, etc
 
-## Minimizing Procedures
+## Minimization Procedures
