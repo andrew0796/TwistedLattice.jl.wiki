@@ -19,7 +19,10 @@ where $U_\mu(n)$ are **defined** to be periodic, and any Wilson loop containing 
 
 For more specifics on the implementation (as well as an interesting use of this package!) see appendix C of the paper [2504.06344](https://arxiv.org/abs/2504.06344). For more background on the lattice see eg [David Tong's notes](https://www.damtp.cam.ac.uk/user/tong/gaugetheory/4lattice.pdf) or lattice textbooks like [Gattringer and Lang](https://link.springer.com/book/10.1007/978-3-642-01850-3).
 
-## Actions
-Wilson action, improved action, etc
-
 ## Minimization Procedures
+### Actions
+The minimization procedure seeks to minimize an action, which is here either the Wilson action or an improved action given in [hep-lat/9309009](https://arxiv.org/abs/hep-lat/9309009), but the general principle is the same. The part of the action depending on a link $U_\mu(n)$ may be written as
+```math
+S = -\Re\operatorname{Tr}\left(U_\mu(n)M_\mu(n)\right)
+```
+where $M_\mu(n)$ is the "staple" for $U_\mu(n)$ and is defined in terms of the surrounding links and the twists in a way that depends on the specific action.
