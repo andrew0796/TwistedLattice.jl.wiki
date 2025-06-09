@@ -15,6 +15,6 @@ where $n_{\mu\nu}\equiv -n_{\nu\mu}\bmod{N}$ is an antisymmetric matrix of twist
 ```math
 \tilde{U}_\mu(n)=\begin{cases} U_\mu(n) & n_\mu\neq L_\mu \\ U_\mu(n)\Omega_\mu^\dagger(n) & n_\mu=L_\mu\end{cases}
 ```
-where $U_\mu(n)$ are **defined** to be periodic, and any Wilson loop containing the plaquette $(n_\mu,n_\nu)=(L_\mu,L_\nu)$ must be accompanied by a factor $e^{-2\pi in_{\mu\nu}/N}$.
+where $U_\mu(n)$ are **defined** to be periodic, and any Wilson loop containing the plaquette $(n_\mu,n_\nu)=(L_\mu,L_\nu)$ must be accompanied by a factor $e^{-2\pi in_{\mu\nu}/N}$. In practice, the code actually moves the location of the twist (which is perfectly fine and doesn't affect the physics) to be at $(n_\mu,n_\nu)=(1,1)$, which just makes for slightly neater code.
 
 For more specifics on the implementation (as well as an interesting use of this package!) see appendix C of the paper [2504.06344](https://arxiv.org/abs/2504.06344). For more background on the lattice see eg [David Tong's notes](https://www.damtp.cam.ac.uk/user/tong/gaugetheory/4lattice.pdf) or lattice textbooks like [Gattringer and Lang](https://link.springer.com/book/10.1007/978-3-642-01850-3).
