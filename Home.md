@@ -21,8 +21,13 @@ For more specifics on the implementation (as well as an interesting use of this 
 
 ## Minimization Procedures
 ### Actions
-The minimization procedure seeks to minimize an action, which is here either the Wilson action or an improved action given in [hep-lat/9309009](https://arxiv.org/abs/hep-lat/9309009), but the general principle is the same. The part of the action depending on a link $U_\mu(n)$ may be written as
+The minimization procedures seek to minimize an action, which is here either the Wilson action or an improved action given in [hep-lat/9309009](https://arxiv.org/abs/hep-lat/9309009), but the general principle is the same. The part of the action depending on a link $U_\mu(n)$ may be written as
 ```math
-S = -\Re\operatorname{Tr}\left(U_\mu(n)M_\mu(n)\right)
+S = -\Re\rm{Tr}\left(U_\mu(n)M_\mu(n)\right)
 ```
-where $M_\mu(n)$ is the "staple" for $U_\mu(n)$ and is defined in terms of the surrounding links and the twists in a way that depends on the specific action.
+where $M_\mu(n)$ is the "staple" for $U_\mu(n)$ and is defined in terms of the surrounding links and the twists in a way that depends on the specific action. In both the cases used here though, $M_\mu(n)$ is a sum of $SU(N)$ matrices.
+
+### Cooling
+Cooling minimizes the action by using deterministic updates on each link iteratively. When the gauge group is $SU(2)$, cooling is quite easy to understand. In that case, we can use the result that the sum of $SU(2)$ matrices is an $SU(2)$ matrix multiplied by a positive (real) constant, $M_\mu(n)=\alpha V_\mu(n)$. Then, to minimize the action with respect to $U_\mu(n)$, we want to maximize the real part of $\alpha \rm{Tr}\left(U_\mu(n)V_\mu(n)\right)$. Using the fact that the real part of the trace of $SU(2)$ elements is bounded by $\pm 2$, with the bounds being saturated by $\pm I$, we find that the action is minimized with respect to $U_\mu(n)$ when $U_\mu(n)=V_\mu^\dagger(n)$. Thus, the $SU(2)$ cooling procedure updates $U_\mu(n)\rightarrow V_\mu(n)$.
+
+### Parallelization
