@@ -61,6 +61,16 @@ See the [examples](https://github.com/andrew0796/TwistedLattice.jl/tree/main/exa
 ## Parallelization
 Note that parallelization is more natural when the size of the lattice in every direction is an even number, especially when using the improved action.
 
+## Stopping Conditions
+The minimization procedure is stopped when a user specified stopping condition is met. The stopping condition is a function with signature `stoppingCondition(L::Lattice, actions::Array{Float64}, temperature::Float64, params::MCParameters)::Bool`, where actions is the list of actions after each iteration in the algorithm, and temperature is the current heat-bath temperature. At the beginning of every iteration, `stoppingCondition` is called to determine whether or not to continue minimizing; if the result is `true` then the minimization procedure stops, otherwise it keeps going. A default stopping condition is provided using the function
+```
+defaultstoppingcondition(stoppingAction::Float64, minimumConvergence::Float64)::Function
+```
+which returns a stopping condition function which stops minimization when the action is less than `stoppingAction` and the convergence of the action (the difference between the last two actions achieved) is less than minimumConvergence, in addition to the heat-bath temperature being less than `params.finalTemperature`. Other examples are given in the [examples](https://github.com/andrew0796/TwistedLattice.jl/blob/main/examples) folder.
+
+## Heat Bath Schedule
+In order to use simulated annealing a schedule must be given to specify how the heat bath temperature should change as a function of the number of iterations, the lattice, and the `params`. This is a function with signature `schedule(iterations::Int, L::Lattice, params::MCParameters)::Float64`. If you're not using heat-bath minimization, you can simply set this to return a number less than or equal to `params.finalTemperature` (if using `defaultstoppingcondition`), ie `schedule = t::Int, L::Lattice, p::MCParameters -> params.finalTemperature`.
+
 ## IO and Displaying Progress
 ### Printing Updates
 #### Progress Bar
