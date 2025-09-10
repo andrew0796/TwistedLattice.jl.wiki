@@ -60,3 +60,21 @@ See the [examples](https://github.com/andrew0796/TwistedLattice.jl/tree/main/exa
 
 ## Parallelization
 Note that parallelization is more natural when the size of the lattice in every direction is an even number, especially when using the improved action.
+
+## IO and Displaying Progress
+### Printing Updates
+#### Progress Bar
+If `progressBar` is set to `true` when calling `minimizeyangmills!`, then a progress bar will be displayed. The exact format of the progress bar depends on the type of minimization done. For **cooling** the format is
+```
+{n} iterations, action/(8π²/{N}) = {SE} + {SM} = {S}, log(convergence) = ({sign}){log_convergence}
+```
+where `n` is the number of sweeps done, `N` is the number of colours in $SU(N)$, `SE` and `SM` are the electric and magnetic parts of the action respectively, `S` is the total action, and the log convergence is defined by taking the log of the absolute value of the difference between the action at the current step and the action at the previous step, with `sign` displaying the sign of the change in action (this is negative when the action is decreasing). The frequency by which the progress bar is updated is specified by `progressBarFrequency`.
+
+#### Printing Information
+If `quiet` is set to `false`, the initial and final actions before and after minimization are printed, along with their decomposition into electric and magnetic parts.
+
+#### Output
+By default, everything gets printed to the terminal window, ie `stdout`. However, one may want to dump the print output to a file instead by specifying `printOutput::IO` in `minimizeyangmills!`. An example can be seen [here](https://github.com/andrew0796/TwistedLattice.jl/blob/main/examples/cooling/general_cooling.jl).
+
+### Snapshot files
+To periodically save the lattice during minimization (with a period set by `snapshotFrequency`), one can pass an `HDF5` file object to `minimizeyangmills!` by setting `snapshotFile`. This will save the progress of the minimization every `snapshotFrequency` iterations to the file supplied. If `overwriteSnapshots` is set to `true`, then only the most recent snapshot will be saved, otherwise all snapshots will be saved (**warning** this can lead to very big files). An example can be seen [here](https://github.com/andrew0796/TwistedLattice.jl/blob/main/examples/cooling/general_cooling.jl), where the output file is set up with [SWMR](https://support.hdfgroup.org/documentation/hdf5-docs/advanced_topics/intro_SWMR.html) to ensure safety in the event of a sudden interrupt to the program. Note that the example contains all of the code necessary to ensure that no data is lost during an interruption, though if that does happen, you might have to use the HDF5 command line tool `h5clear` with `-s` to reset the status flag of the file.
