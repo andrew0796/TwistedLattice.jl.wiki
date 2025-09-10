@@ -57,4 +57,27 @@ Lattice(f::Union{HDF5.File, HDF5.Group})
 Only use this constructor if you're comfortable working with `HDF5` files.
 
 ## Utilities
-Document moving, etc
+### Shifting Lattices
+To shift a lattice in-place one can use the function `shiftlattice!` which can be called with either a vector to move in all four directions, or with a distance in a single direction,
+```
+shiftlattice!(L::Lattice, distance::Int64, direction::Int64)
+shiftlattice!(L::Lattice, distance::Vector{Int64})
+```
+Note that, for example, calling `shiftlattice!(L, d, 1)` is equivalent to calling `shiftlattice!(L, [d,0,0,0])`. Also note that `shiftlattice!` changes both the sites of the lattice and the action density.
+
+### Centering Lattices
+To center a lattice with respect to the maximum of the action density we use
+```
+centerlattice!(L::Lattice)
+```
+
+### Setting Twists
+The safest way to set the twists of a lattice is to use
+```
+settwist!(L::Lattice, mu::Int, nu::Int, twist::Int)
+```
+or 
+```
+settwists!(L::Lattice, twists::Matrix{Int})
+```
+The first of which simply changes the twist in the mu-nu direction, ensuring that the twist matrix is antisymmetric $(\rm{mod} N)$, while the second of which takes in a whole new twist matrix and returns an error if the matrix provided does not satisfy the antisymmetry property.
