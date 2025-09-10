@@ -55,6 +55,7 @@ which takes in a dictionary of the parameters. There is no need to enter all of 
 * `"initialTemperature" => 1.0`
 * `"finalTemperature" => 1.0e-7`
 * `"temperatureUpdateCoef" => 0.01`
+
 See the [examples](https://github.com/andrew0796/TwistedLattice.jl/tree/main/examples) for a reference of how these might be used.
 
 ## Parallelization
